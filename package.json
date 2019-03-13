@@ -1,0 +1,11 @@
+{
+  "name": "frontrow",
+  "version": "1.1.0",
+  "description": "A live-events ticketing platform: discovery, seating, checkout and box office",
+  "main": "src/index.js",
+  "scripts": { "test": "node test/run.js", "start": "node src/http/server.js", "lint": "eslint src test" },
+  "dependencies": { "express": "^4.17.1" },
+  "devDependencies": { "eslint": "^6.8.0" },
+  "engines": { "node": ">=12" },
+  "license": "MIT"
+}
