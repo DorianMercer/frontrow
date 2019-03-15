@@ -1,0 +1,19 @@
+'use strict';
+
+// Repository for `venues`.
+function create(store, data) {
+  return store.insert('venues', {
+    organizer_id: data.organizer_id,
+    name: data.name,
+    city: data.city,
+    capacity: data.capacity,
+    reserved_seating: data.reserved_seating,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('venues', id);
+}
+
+module.exports = { create, get };
