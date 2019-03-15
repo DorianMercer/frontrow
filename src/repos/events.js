@@ -1,0 +1,21 @@
+'use strict';
+
+// Repository for `events`.
+function create(store, data) {
+  return store.insert('events', {
+    organizer_id: data.organizer_id,
+    venue_id: data.venue_id,
+    title: data.title,
+    slug: data.slug,
+    category: data.category,
+    starts_at: data.starts_at,
+    status: data.status,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('events', id);
+}
+
+module.exports = { create, get };
