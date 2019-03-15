@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('organizers', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('organizers');
+}
+
+module.exports = { create, get, list };
