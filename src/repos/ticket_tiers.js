@@ -16,4 +16,8 @@ function get(store, id) {
   return store.get('ticket_tiers', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('ticket_tiers');
+}
+
+module.exports = { create, get, list };
