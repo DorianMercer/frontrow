@@ -20,4 +20,8 @@ function list(store) {
   return store.all('ticket_tiers');
 }
 
-module.exports = { create, get, list };
+function byEvent(store, eventId) {
+  return store.find('ticket_tiers', (t) => t.event_id === eventId);
+}
+
+module.exports = { create, get, list, byEvent };
