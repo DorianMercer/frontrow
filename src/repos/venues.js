@@ -24,4 +24,8 @@ function byOrganizer(store, organizerId) {
   return store.find('venues', (v) => v.organizer_id === organizerId);
 }
 
-module.exports = { create, get, list, byOrganizer };
+function update(store, id, patch) {
+  return store.update('venues', id, patch);
+}
+
+module.exports = { create, get, list, byOrganizer, update };
