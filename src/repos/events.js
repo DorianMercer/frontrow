@@ -26,4 +26,8 @@ function byOrganizer(store, organizerId) {
   return store.find('events', (e) => e.organizer_id === organizerId);
 }
 
-module.exports = { create, get, list, byOrganizer };
+function byVenue(store, venueId) {
+  return store.find('events', (e) => e.venue_id === venueId);
+}
+
+module.exports = { create, get, list, byOrganizer, byVenue };
