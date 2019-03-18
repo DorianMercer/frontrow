@@ -24,4 +24,8 @@ function byEvent(store, eventId) {
   return store.find('ticket_tiers', (t) => t.event_id === eventId);
 }
 
-module.exports = { create, get, list, byEvent };
+function update(store, id, patch) {
+  return store.update('ticket_tiers', id, patch);
+}
+
+module.exports = { create, get, list, byEvent, update };
