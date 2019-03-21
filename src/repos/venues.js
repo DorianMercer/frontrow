@@ -28,4 +28,8 @@ function update(store, id, patch) {
   return store.update('venues', id, patch);
 }
 
-module.exports = { create, get, list, byOrganizer, update };
+function remove(store, id) {
+  return store.remove('venues', id);
+}
+
+module.exports = { create, get, list, byOrganizer, update, remove };
