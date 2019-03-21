@@ -28,4 +28,8 @@ function update(store, id, patch) {
   return store.update('ticket_tiers', id, patch);
 }
 
-module.exports = { create, get, list, byEvent, update };
+function remove(store, id) {
+  return store.remove('ticket_tiers', id);
+}
+
+module.exports = { create, get, list, byEvent, update, remove };
