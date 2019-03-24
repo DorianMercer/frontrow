@@ -34,4 +34,8 @@ function bySlug(store, slug) {
   return store.findOne('events', (e) => e.slug === slug);
 }
 
-module.exports = { create, get, list, byOrganizer, byVenue, bySlug };
+function update(store, id, patch) {
+  return store.update('events', id, patch);
+}
+
+module.exports = { create, get, list, byOrganizer, byVenue, bySlug, update };
