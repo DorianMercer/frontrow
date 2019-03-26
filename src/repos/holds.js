@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `holds`.
+function create(store, data) {
+  return store.insert('holds', {
+    tier_id: data.tier_id,
+    seat_id: data.seat_id,
+    session: data.session,
+    expires_at: data.expires_at,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('holds', id);
+}
+
+module.exports = { create, get };
