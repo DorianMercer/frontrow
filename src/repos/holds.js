@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('holds', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('holds');
+}
+
+module.exports = { create, get, list };
