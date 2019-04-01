@@ -19,4 +19,8 @@ function list(store) {
   return store.all('holds');
 }
 
-module.exports = { create, get, list };
+function byTier(store, tierId) {
+  return store.find('holds', (h) => h.tier_id === tierId);
+}
+
+module.exports = { create, get, list, byTier };
