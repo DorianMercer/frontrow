@@ -20,4 +20,8 @@ function list(store) {
   return store.all('seats');
 }
 
-module.exports = { create, get, list };
+function byVenue(store, venueId) {
+  return store.find('seats', (s) => s.venue_id === venueId);
+}
+
+module.exports = { create, get, list, byVenue };
