@@ -23,4 +23,8 @@ function byTier(store, tierId) {
   return store.find('holds', (h) => h.tier_id === tierId);
 }
 
-module.exports = { create, get, list, byTier };
+function update(store, id, patch) {
+  return store.update('holds', id, patch);
+}
+
+module.exports = { create, get, list, byTier, update };
