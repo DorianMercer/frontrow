@@ -1,0 +1,21 @@
+'use strict';
+
+// Repository for `orders`.
+function create(store, data) {
+  return store.insert('orders', {
+    event_id: data.event_id,
+    customer_id: data.customer_id,
+    subtotal_cents: data.subtotal_cents,
+    fees_cents: data.fees_cents,
+    total_cents: data.total_cents,
+    status: data.status,
+    placed_on: data.placed_on,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('orders', id);
+}
+
+module.exports = { create, get };
