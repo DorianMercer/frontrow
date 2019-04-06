@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('holds', id, patch);
 }
 
-module.exports = { create, get, list, byTier, update };
+function remove(store, id) {
+  return store.remove('holds', id);
+}
+
+module.exports = { create, get, list, byTier, update, remove };
