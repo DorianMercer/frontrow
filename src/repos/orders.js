@@ -22,4 +22,8 @@ function list(store) {
   return store.all('orders');
 }
 
-module.exports = { create, get, list };
+function byEvent(store, eventId) {
+  return store.find('orders', (o) => o.event_id === eventId);
+}
+
+module.exports = { create, get, list, byEvent };
