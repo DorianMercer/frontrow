@@ -18,4 +18,8 @@ function get(store, id) {
   return store.get('orders', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('orders');
+}
+
+module.exports = { create, get, list };
