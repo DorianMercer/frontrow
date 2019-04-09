@@ -30,4 +30,8 @@ function byCustomer(store, customerId) {
   return store.find('orders', (o) => o.customer_id === customerId);
 }
 
-module.exports = { create, get, list, byEvent, byCustomer };
+function update(store, id, patch) {
+  return store.update('orders', id, patch);
+}
+
+module.exports = { create, get, list, byEvent, byCustomer, update };
