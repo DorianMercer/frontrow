@@ -1,0 +1,17 @@
+'use strict';
+
+// Repository for `attendees`.
+function create(store, data) {
+  return store.insert('attendees', {
+    order_item_id: data.order_item_id,
+    name: data.name,
+    code: data.code,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('attendees', id);
+}
+
+module.exports = { create, get };
