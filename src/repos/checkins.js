@@ -14,4 +14,8 @@ function get(store, id) {
   return store.get('checkins', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('checkins');
+}
+
+module.exports = { create, get, list };
