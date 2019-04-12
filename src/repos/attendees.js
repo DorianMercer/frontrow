@@ -18,4 +18,8 @@ function list(store) {
   return store.all('attendees');
 }
 
-module.exports = { create, get, list };
+function byOrderItem(store, orderItemId) {
+  return store.find('attendees', (a) => a.order_item_id === orderItemId);
+}
+
+module.exports = { create, get, list, byOrderItem };
