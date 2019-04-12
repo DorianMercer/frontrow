@@ -18,4 +18,8 @@ function list(store) {
   return store.all('checkins');
 }
 
-module.exports = { create, get, list };
+function byAttendee(store, attendeeId) {
+  return store.find('checkins', (c) => c.attendee_id === attendeeId);
+}
+
+module.exports = { create, get, list, byAttendee };
