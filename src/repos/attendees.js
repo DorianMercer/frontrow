@@ -22,4 +22,8 @@ function byOrderItem(store, orderItemId) {
   return store.find('attendees', (a) => a.order_item_id === orderItemId);
 }
 
-module.exports = { create, get, list, byOrderItem };
+function byCode(store, code) {
+  return store.findOne('attendees', (a) => a.code === code);
+}
+
+module.exports = { create, get, list, byOrderItem, byCode };
