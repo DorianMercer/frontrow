@@ -26,4 +26,8 @@ function byCode(store, code) {
   return store.findOne('attendees', (a) => a.code === code);
 }
 
-module.exports = { create, get, list, byOrderItem, byCode };
+function update(store, id, patch) {
+  return store.update('attendees', id, patch);
+}
+
+module.exports = { create, get, list, byOrderItem, byCode, update };
