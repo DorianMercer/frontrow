@@ -1,0 +1,20 @@
+'use strict';
+
+// Repository for `promo_codes`.
+function create(store, data) {
+  return store.insert('promo_codes', {
+    event_id: data.event_id,
+    code: data.code,
+    kind: data.kind,
+    amount: data.amount,
+    max_redemptions: data.max_redemptions,
+    times_redeemed: data.times_redeemed,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('promo_codes', id);
+}
+
+module.exports = { create, get };
