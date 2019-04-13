@@ -22,4 +22,8 @@ function byAttendee(store, attendeeId) {
   return store.find('checkins', (c) => c.attendee_id === attendeeId);
 }
 
-module.exports = { create, get, list, byAttendee };
+function update(store, id, patch) {
+  return store.update('checkins', id, patch);
+}
+
+module.exports = { create, get, list, byAttendee, update };
