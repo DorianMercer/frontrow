@@ -17,4 +17,8 @@ function get(store, id) {
   return store.get('promo_codes', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('promo_codes');
+}
+
+module.exports = { create, get, list };
