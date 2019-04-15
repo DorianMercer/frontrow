@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('checkins', id, patch);
 }
 
-module.exports = { create, get, list, byAttendee, update };
+function remove(store, id) {
+  return store.remove('checkins', id);
+}
+
+module.exports = { create, get, list, byAttendee, update, remove };
