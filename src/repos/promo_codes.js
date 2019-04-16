@@ -21,4 +21,8 @@ function list(store) {
   return store.all('promo_codes');
 }
 
-module.exports = { create, get, list };
+function byEvent(store, eventId) {
+  return store.find('promo_codes', (p) => p.event_id === eventId);
+}
+
+module.exports = { create, get, list, byEvent };
