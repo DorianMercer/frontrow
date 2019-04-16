@@ -30,4 +30,8 @@ function update(store, id, patch) {
   return store.update('attendees', id, patch);
 }
 
-module.exports = { create, get, list, byOrderItem, byCode, update };
+function remove(store, id) {
+  return store.remove('attendees', id);
+}
+
+module.exports = { create, get, list, byOrderItem, byCode, update, remove };
