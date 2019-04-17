@@ -25,4 +25,8 @@ function byEvent(store, eventId) {
   return store.find('promo_codes', (p) => p.event_id === eventId);
 }
 
-module.exports = { create, get, list, byEvent };
+function byCode(store, code) {
+  return store.findOne('promo_codes', (p) => p.code === code);
+}
+
+module.exports = { create, get, list, byEvent, byCode };
