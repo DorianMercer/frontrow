@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `refunds`.
+function create(store, data) {
+  return store.insert('refunds', {
+    order_id: data.order_id,
+    amount_cents: data.amount_cents,
+    reason: data.reason,
+    status: data.status,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('refunds', id);
+}
+
+module.exports = { create, get };
