@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `payouts`.
+function create(store, data) {
+  return store.insert('payouts', {
+    organizer_id: data.organizer_id,
+    amount_cents: data.amount_cents,
+    period: data.period,
+    status: data.status,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('payouts', id);
+}
+
+module.exports = { create, get };
