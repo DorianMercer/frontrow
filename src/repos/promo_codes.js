@@ -29,4 +29,8 @@ function byCode(store, code) {
   return store.findOne('promo_codes', (p) => p.code === code);
 }
 
-module.exports = { create, get, list, byEvent, byCode };
+function update(store, id, patch) {
+  return store.update('promo_codes', id, patch);
+}
+
+module.exports = { create, get, list, byEvent, byCode, update };
