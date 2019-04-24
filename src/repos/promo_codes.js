@@ -33,4 +33,8 @@ function update(store, id, patch) {
   return store.update('promo_codes', id, patch);
 }
 
-module.exports = { create, get, list, byEvent, byCode, update };
+function remove(store, id) {
+  return store.remove('promo_codes', id);
+}
+
+module.exports = { create, get, list, byEvent, byCode, update, remove };
