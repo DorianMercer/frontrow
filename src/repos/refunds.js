@@ -19,4 +19,8 @@ function list(store) {
   return store.all('refunds');
 }
 
-module.exports = { create, get, list };
+function byOrder(store, orderId) {
+  return store.find('refunds', (r) => r.order_id === orderId);
+}
+
+module.exports = { create, get, list, byOrder };
