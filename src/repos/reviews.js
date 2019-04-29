@@ -19,4 +19,8 @@ function list(store) {
   return store.all('reviews');
 }
 
-module.exports = { create, get, list };
+function byEvent(store, eventId) {
+  return store.find('reviews', (r) => r.event_id === eventId);
+}
+
+module.exports = { create, get, list, byEvent };
