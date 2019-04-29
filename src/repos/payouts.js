@@ -23,4 +23,8 @@ function byOrganizer(store, organizerId) {
   return store.find('payouts', (p) => p.organizer_id === organizerId);
 }
 
-module.exports = { create, get, list, byOrganizer };
+function update(store, id, patch) {
+  return store.update('payouts', id, patch);
+}
+
+module.exports = { create, get, list, byOrganizer, update };
