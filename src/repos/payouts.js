@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('payouts', id, patch);
 }
 
-module.exports = { create, get, list, byOrganizer, update };
+function remove(store, id) {
+  return store.remove('payouts', id);
+}
+
+module.exports = { create, get, list, byOrganizer, update, remove };
