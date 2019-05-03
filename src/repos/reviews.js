@@ -23,4 +23,8 @@ function byEvent(store, eventId) {
   return store.find('reviews', (r) => r.event_id === eventId);
 }
 
-module.exports = { create, get, list, byEvent };
+function update(store, id, patch) {
+  return store.update('reviews', id, patch);
+}
+
+module.exports = { create, get, list, byEvent, update };
