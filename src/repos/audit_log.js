@@ -22,4 +22,8 @@ function byEvent(store, eventId) {
   return store.find('audit_log', (a) => a.event_id === eventId);
 }
 
-module.exports = { create, get, list, byEvent };
+function update(store, id, patch) {
+  return store.update('audit_log', id, patch);
+}
+
+module.exports = { create, get, list, byEvent, update };
