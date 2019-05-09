@@ -18,4 +18,8 @@ function list(store) {
   return store.all('audit_log');
 }
 
-module.exports = { create, get, list };
+function byEvent(store, eventId) {
+  return store.find('audit_log', (a) => a.event_id === eventId);
+}
+
+module.exports = { create, get, list, byEvent };
