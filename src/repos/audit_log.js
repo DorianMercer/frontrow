@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('audit_log', id, patch);
 }
 
-module.exports = { create, get, list, byEvent, update };
+function remove(store, id) {
+  return store.remove('audit_log', id);
+}
+
+module.exports = { create, get, list, byEvent, update, remove };
