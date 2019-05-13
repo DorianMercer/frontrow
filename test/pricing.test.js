@@ -1,0 +1,14 @@
+'use strict';
+const { Store } = require('../src/store');
+const promos = require('../src/repos/promo_codes');
+const { fee, applyPromo, quote, resolve } = require('../src/services/pricing');
+const store = new Store();
+check(fee(10000) === 699, '6% + 99c fee');
+const pct = { kind: 'percent', amount: 20, max_redemptions: null, times_redeemed: 0 };
+check(applyPromo(10000, pct) === 2000, '20% off');
+const q = quote(store, [{ price_cents: 5000, qty: 2 }], pct);
+check(q.subtotal === 10000 && q.discount === 2000 && q.total === 8000 + fee(8000), 'quote rolls up subtotal, discount, fees');
+const maxed = { kind: 'flat', amount: 3000, max_redemptions: 1, times_redeemed: 1 };
+check(applyPromo(10000, maxed) === 0, 'exhausted promo does not apply');
+promos.create(store, { event_id: 1, code: 'SAVE', kind: 'percent', amount: 10, max_redemptions: null, times_redeemed: 0 });
+check(resolve(store, 'SAVE').code === 'SAVE', 'resolve by code');
