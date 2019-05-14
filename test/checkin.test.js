@@ -1,0 +1,11 @@
+'use strict';
+const { Store } = require('../src/store');
+const attendees = require('../src/repos/attendees');
+const { checkIn } = require('../src/services/checkin');
+const store = new Store();
+attendees.create(store, { order_item_id: 1, name: 'Sam', code: 'TKT-1' });
+const first = checkIn(store, 'TKT-1', '2019-06-01T20:00:00Z', 'A');
+check(first.ok === true, 'first scan admits');
+const second = checkIn(store, 'TKT-1', '2019-06-01T20:05:00Z', 'A');
+check(second.ok === false && second.reason === 'already', 'a second scan is rejected (idempotent)');
+check(checkIn(store, 'NOPE').reason === 'unknown', 'unknown code');
