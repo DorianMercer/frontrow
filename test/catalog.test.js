@@ -1,0 +1,15 @@
+'use strict';
+const { Store } = require('../src/store');
+const events = require('../src/repos/events');
+const tiers = require('../src/repos/ticket_tiers');
+const reviews = require('../src/repos/reviews');
+const { rating, trending } = require('../src/services/catalog');
+const store = new Store();
+const e1 = events.create(store, { organizer_id: 1, venue_id: 1, title: 'A', slug: 'a', category: 'concert', starts_at: null, status: 'on_sale' });
+const e2 = events.create(store, { organizer_id: 1, venue_id: 1, title: 'B', slug: 'b', category: 'concert', starts_at: null, status: 'on_sale' });
+tiers.create(store, { event_id: e1.id, name: 'GA', price_cents: 5000, quantity: 100, sold: 90 });
+tiers.create(store, { event_id: e2.id, name: 'GA', price_cents: 5000, quantity: 100, sold: 10 });
+reviews.create(store, { event_id: e1.id, customer_id: 1, stars: 5 });
+reviews.create(store, { event_id: e1.id, customer_id: 2, stars: 4 });
+check(rating(store, e1.id) === 4.5, 'mean rating');
+check(trending(store, 1, 5)[0].event.id === e1.id, 'closest to sold out ranks first');
