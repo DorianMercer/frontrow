@@ -1,8 +1,11 @@
 'use strict';
 const { Store } = require('../src/store');
-const repo = require('../src/repos/refunds');
-
+const { refundable, refund, daysBefore } = require('../src/services/refunds');
 const store = new Store();
-const row = repo.create(store, { order_id: 1, amount_cents: 1000, reason: 'sample', status: 'sample' });
-check(repo.get(store, row.id).id === row.id, 'refunds create/get');
-check(repo.list(store).length === 1, 'refunds list');
+check(daysBefore('2019-06-01', '2019-06-10') === 9, 'nine days before');
+check(refundable('2019-06-01', '2019-06-10') === true, 'refundable well before the event');
+check(refundable('2019-06-09', '2019-06-10') === false, 'inside the cutoff window');
+const order = { id: 7, total_cents: 12000 };
+const r = refund(store, order, '2019-06-01', '2019-06-10');
+check(r && r.amount_cents === 12000, 'refund issued for the order total');
+check(refund(store, order, '2019-06-01', '2019-06-10').id === r.id, 'refund is idempotent');
